@@ -510,8 +510,8 @@ a:hover {
   background: radial-gradient(circle, rgba(15, 118, 110, 0.2), transparent 70%);
 }
 
-.hero-note p {
-  color: rgba(31, 27, 24, 0.82);
+.hero-note p:not(.meta) {
+  color: rgba(20, 33, 29, 0.92);
 }
 
 .signal-chips {
@@ -1074,6 +1074,10 @@ tbody tr:nth-child(even) {
 
   .hero .lede {
     color: rgba(231, 242, 239, 0.88);
+  }
+
+  .hero-note p:not(.meta) {
+    color: rgba(231, 242, 239, 0.86);
   }
 
   .quick-links a:not(.button) {
