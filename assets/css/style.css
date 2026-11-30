@@ -12,6 +12,10 @@
   --sans: "Manrope", "Avenir Next", "Segoe UI", sans-serif;
 }
 
+html {
+  color-scheme: light;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -575,6 +579,28 @@ a:hover {
   font-size: 0.95em;
 }
 
+.writing-feature-grid {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.writing-card {
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.62);
+}
+
+.writing-card h3 {
+  margin: 0.25rem 0 0.35rem;
+  font-size: 1.15rem;
+  line-height: 1.25;
+}
+
+.writing-card p {
+  margin: 0.35rem 0 0;
+}
+
 .project-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -911,6 +937,10 @@ tbody tr:nth-child(even) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
+  .writing-feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .exploration-grid article,
   .exploration-grid article:first-child {
     padding: 0 1rem;
@@ -1009,6 +1039,98 @@ tbody tr:nth-child(even) {
   th,
   td {
     padding: 0.5rem;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1513;
+    --text: #e7f2ef;
+    --muted: #a6bbb4;
+    --line: rgba(231, 242, 239, 0.14);
+    --soft: #0f1d1a;
+    --accent: #2dd4bf;
+    --accent-strong: #0fb7a2;
+    --accent-soft: rgba(45, 212, 191, 0.14);
+    --panel-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  html {
+    color-scheme: dark;
+    background:
+      radial-gradient(circle at 16% 12%, rgba(45, 212, 191, 0.13), transparent 38%),
+      radial-gradient(circle at 86% 22%, rgba(17, 91, 83, 0.46), transparent 52%),
+      linear-gradient(180deg, #08110f 0%, var(--bg) 60%, #050c0a 100%);
+  }
+
+  .panel {
+    background: linear-gradient(180deg, rgba(15, 29, 26, 0.94), rgba(9, 17, 15, 0.98));
+  }
+
+  .site-header,
+  .site-footer {
+    border-color: rgba(231, 242, 239, 0.14);
+  }
+
+  .hero .lede {
+    color: rgba(231, 242, 239, 0.88);
+  }
+
+  .quick-links a:not(.button) {
+    background: rgba(15, 29, 26, 0.72);
+    border-color: rgba(45, 212, 191, 0.22);
+  }
+
+  .quick-links a:not(.button):hover {
+    background: rgba(45, 212, 191, 0.16);
+  }
+
+  .featured-project {
+    border-color: rgba(45, 212, 191, 0.22);
+    background:
+      radial-gradient(circle at 92% 12%, rgba(45, 212, 191, 0.14), transparent 38%),
+      linear-gradient(135deg, rgba(10, 20, 18, 0.96), rgba(15, 29, 26, 0.94));
+  }
+
+  .home-project-grid .mini-card {
+    background: rgba(15, 29, 26, 0.72);
+  }
+
+  .project-lede {
+    color: rgba(231, 242, 239, 0.88);
+  }
+
+  .project-card code {
+    background: rgba(45, 212, 191, 0.12);
+    border-color: rgba(45, 212, 191, 0.22);
+  }
+
+  .project-proof {
+    background: rgba(45, 212, 191, 0.08);
+    border-color: rgba(45, 212, 191, 0.18);
+  }
+
+  .writing-card {
+    background: rgba(15, 29, 26, 0.78);
+  }
+
+  .button-secondary {
+    background: rgba(15, 29, 26, 0.82);
+    border-color: rgba(45, 212, 191, 0.22);
+    color: var(--accent);
+  }
+
+  .button-secondary:hover {
+    background: rgba(45, 212, 191, 0.14);
+  }
+
+  .resume-earlier {
+    background: rgba(15, 29, 26, 0.72);
+    border-left-color: rgba(45, 212, 191, 0.34);
+  }
+
+  .resume-project {
+    background: rgba(15, 29, 26, 0.72);
   }
 }
 

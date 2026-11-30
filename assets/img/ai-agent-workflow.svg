@@ -1,6 +1,6 @@
 <svg width="1200" height="720" viewBox="0 0 1200 720" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title description">
   <title id="title">AI Agent Chat guarded workflow architecture</title>
-  <desc id="description">Slack events pass through signature verification, replay protection, deduplication, deterministic routing, guarded execution, GitHub actions, and bounded GPT-4o summaries.</desc>
+  <desc id="description">Slack events pass through signature verification, replay protection, deduplication, deterministic routing, guarded execution, GitHub actions, and bounded LLM summaries.</desc>
 
   <defs>
     <linearGradient id="background" x1="0" y1="0" x2="1200" y2="720" gradientUnits="userSpaceOnUse">
@@ -88,7 +88,7 @@
 
     <rect x="970" y="338" width="176" height="114" rx="18" fill="#303A61"/>
     <text x="994" y="380" class="small" fill="#C9D4FF">OPENROUTER</text>
-    <text x="994" y="411" class="body" fill="white">GPT-4o chat</text>
+    <text x="994" y="411" class="body" fill="white">LLM chat</text>
     <text x="994" y="436" class="body" fill="white">Check summaries</text>
   </g>
 

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-label="Flowtrack local-first architecture diagram">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8fbfa" />
+      <stop offset="1" stop-color="#edf2f0" />
+    </linearGradient>
+    <style>
+      .box { fill: #ffffff; stroke: #cad7d1; stroke-width: 2; rx: 18; }
+      .title { font: 700 20px/1.2 Manrope, system-ui, -apple-system, Segoe UI, sans-serif; fill: #14211d; }
+      .text { font: 500 15px/1.35 Manrope, system-ui, -apple-system, Segoe UI, sans-serif; fill: #4f645d; }
+      .arrow { stroke: #0f766e; stroke-width: 3; fill: none; marker-end: url(#arrowHead); }
+      .arrow-muted { stroke: rgba(15, 118, 110, 0.42); stroke-width: 3; fill: none; marker-end: url(#arrowHeadMuted); stroke-dasharray: 6 6; }
+      .label { font: 700 14px/1 Manrope, system-ui, -apple-system, Segoe UI, sans-serif; fill: #0b4f4a; letter-spacing: 0.08em; }
+      .chip { fill: #d6ece9; }
+      .chip-text { font: 700 13px/1 Manrope, system-ui, -apple-system, Segoe UI, sans-serif; fill: #0b4f4a; }
+    </style>
+    <marker id="arrowHead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0f766e" />
+    </marker>
+    <marker id="arrowHeadMuted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="rgba(15, 118, 110, 0.55)" />
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="720" fill="url(#bg)" />
+
+  <text x="80" y="92" class="label">Flowtrack — local-first architecture (privacy by default)</text>
+
+  <rect x="80" y="150" width="330" height="150" class="box" />
+  <text x="110" y="192" class="title">Background tracker</text>
+  <text x="110" y="220" class="text">Active window + timestamp events</text>
+  <text x="110" y="243" class="text">Optional screenshots</text>
+
+  <rect x="470" y="150" width="330" height="150" class="box" />
+  <text x="500" y="192" class="title">Local storage</text>
+  <text x="500" y="220" class="text">JSONL logs + local assets</text>
+  <text x="500" y="243" class="text">Retention and size limits</text>
+
+  <rect x="860" y="150" width="260" height="150" class="box" />
+  <text x="890" y="192" class="title">Local dashboard</text>
+  <text x="890" y="220" class="text">Runs on localhost</text>
+  <text x="890" y="243" class="text">Review + analysis UI</text>
+
+  <path d="M 410 225 C 430 225, 450 225, 470 225" class="arrow" />
+  <path d="M 800 225 C 820 225, 840 225, 860 225" class="arrow" />
+
+  <rect x="220" y="410" width="380" height="170" class="box" />
+  <text x="250" y="452" class="title">AI analysis (explicit)</text>
+  <text x="250" y="480" class="text">Summaries, patterns, chat</text>
+  <text x="250" y="503" class="text">Only runs when the user triggers it</text>
+
+  <rect x="670" y="420" width="450" height="150" class="box" />
+  <text x="700" y="462" class="title">Model providers (opt-in)</text>
+  <text x="700" y="490" class="text">Local models or hosted APIs</text>
+  <text x="700" y="513" class="text">External calls are deliberate, not passive</text>
+
+  <path d="M 860 300 C 860 342, 860 360, 600 410" class="arrow" />
+  <path d="M 600 495 C 620 495, 640 495, 670 495" class="arrow-muted" />
+
+  <rect x="80" y="620" width="310" height="48" rx="24" class="chip" />
+  <text x="106" y="650" class="chip-text">Default: local-only</text>
+
+  <rect x="420" y="620" width="700" height="48" rx="24" class="chip" />
+  <text x="446" y="650" class="chip-text">External AI/backup happens only after an explicit user action</text>
+</svg>
+

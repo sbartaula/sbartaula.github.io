@@ -1,40 +1,37 @@
 ---
 layout: default
 title: Home
-description: "Saroj builds applied AI products, reliable backend systems, LLM workflows, and real-time computer vision applications."
+description: "Saroj Bartaula is an applied AI & product engineer building reliable backend systems, LLM workflows, and real-time computer vision products."
 ---
 
 <section class="hero">
   <div class="hero-grid">
     <div>
-      <p class="eyebrow">Applied AI · Backend Systems · Product Engineering</p>
-      <h1>I build AI-enabled products from ambiguous idea to working system.</h1>
+      <p class="eyebrow">Applied AI &amp; Product Engineer · Founder, Tenslam Vision</p>
+      <h1>I build AI systems that move from experiments to working products.</h1>
       <p class="lede">
-        I’m Saroj Bartaula, an engineer based in Spain working across applied AI, backend systems, and product development.
-        I build with Python, FastAPI/Django, LLM and agent workflows, ML integrations, and modern web/mobile technologies.
-      </p>
-      <p class="lede">
-        My focus is simple: turn new technical capability into products people can actually use, evaluate, and trust.
+        I’m an engineer based in Spain, working across Python backend systems, language models, AI agents, and computer vision.
+        I enjoy turning difficult technical ideas into useful software, with an emphasis on reliability, evaluation, and product design.
       </p>
 
       <nav class="quick-links" aria-label="Primary links">
-        <a class="button" href="{{ '/projects/' | relative_url }}">View selected work</a>
-        <a href="{{ site.social.email }}">Start a conversation</a>
-        <a href="{{ '/resume/' | relative_url }}">Resume</a>
+        <a class="button" href="{{ '/projects/' | relative_url }}">Explore work</a>
         <a href="{{ site.social.github }}" rel="me">GitHub</a>
+        <a href="{{ site.social.email }}">Get in touch</a>
+        <a href="{{ '/resume/' | relative_url }}">Résumé</a>
       </nav>
     </div>
 
     <aside class="hero-note panel" aria-label="Current focus">
       <p class="meta">Current focus</p>
-      <h2>AI applications that ship fast and hold quality.</h2>
+      <h2>Systems that stay reliable after the demo.</h2>
       <p>
-        Current build themes include LLM workflow automation, backend reliability patterns,
-        and applied computer vision where model output must drive product decisions.
+        I spend most of my time on LLM workflow automation, backend reliability patterns,
+        and applied computer vision where model output must drive real product behavior.
       </p>
       <ul class="signal-chips" aria-label="System signal priorities">
-        <li>Execution speed</li>
         <li>Reliability</li>
+        <li>Evaluation</li>
         <li>Product utility</li>
       </ul>
       <ul class="clean-list compact-list">
@@ -42,6 +39,14 @@ description: "Saroj builds applied AI products, reliable backend systems, LLM wo
         <li>API and backend systems for model-enabled products</li>
         <li>Real-time CV pipelines under practical device constraints</li>
       </ul>
+
+      <p class="meta">Evidence:</p>
+      <p>
+        <a href="{{ '/projects/#tenslam-minilm' | relative_url }}">Tenslam MiniLM</a>,
+        <a href="{{ '/projects/#flowtrack' | relative_url }}">Flowtrack</a>,
+        <a href="{{ '/projects/#tenslam-gym' | relative_url }}">Tenslam Gym</a>,
+        <a href="{{ '/projects/#ai-agent-chat' | relative_url }}">AI Agent Chat</a>.
+      </p>
     </aside>
   </div>
 </section>
@@ -49,34 +54,14 @@ description: "Saroj builds applied AI products, reliable backend systems, LLM wo
 <section class="panel" id="work">
   <div class="section-heading">
     <p class="eyebrow">Work</p>
-    <h2>Selected work</h2>
+    <h2>Selected engineering work</h2>
   </div>
-
-  <article class="featured-project" aria-labelledby="blog-assistant-title">
-    <div>
-      <p class="meta">Featured personal project · Live</p>
-      <h3 id="blog-assistant-title">SaroAI — Site-Grounded Blog Assistant</h3>
-      <p>
-        I turned my personal blog into an interactive archive with an LLM-powered Q&amp;A experience.
-        Visitors can ask across published articles and receive concise, context-grounded answers instead of searching post by post.
-      </p>
-      <ul class="signal-chips" aria-label="Project capabilities">
-        <li>LLM integration</li>
-        <li>Conversational UI</li>
-        <li>Live product</li>
-      </ul>
-    </div>
-    <div class="project-actions">
-      <a class="button" href="{{ site.projects.blog_assistant }}">Try SaroAI</a>
-      <a class="text-link" href="{{ '/projects/#personal-blog-ai-assistant' | relative_url }}">Read the project overview</a>
-    </div>
-  </article>
 
   <div class="project-grid home-project-grid">
     <article class="mini-card">
       <p class="meta">Language model engineering</p>
       <h3>Tenslam MiniLM</h3>
-      <p>Two decoder-only Transformers trained from scratch, with a reproducible data pipeline, GPU training, evaluation, checkpointing, and CPU inference.</p>
+      <p>Two decoder-only Transformers trained from scratch (29.9M and 60.1M parameters), including tokenizer/data pipeline, PyTorch training, evaluation, and checkpointing.</p>
       <div class="project-links">
         <a class="text-link" href="{{ '/projects/#tenslam-minilm' | relative_url }}">See project</a>
         <a class="text-link" href="{{ '/writing/building-tenslam-minilm/' | relative_url }}">Read the training write-up</a>
@@ -85,37 +70,30 @@ description: "Saroj builds applied AI products, reliable backend systems, LLM wo
     <article class="mini-card">
       <p class="meta">AI workflow engineering</p>
       <h3>AI Agent Chat</h3>
-      <p>Slack-first engineering assistant for PR intake, CI monitoring, merge gating, and GPT-4o powered check summaries.</p>
+      <p>Slack + GitHub automation for PR intake, CI monitoring, merge gating, and guarded execution, with sanitized architecture documentation.</p>
       <a class="text-link" href="{{ '/projects/#ai-agent-chat' | relative_url }}">See project and architecture</a>
-    </article>
-    <article class="mini-card">
-      <p class="meta">Local-first product</p>
-      <h3>Flowtrack</h3>
-      <p>Open-source activity tracker with a browser dashboard, AI analysis/chat, and local data ownership by default.</p>
-      <div class="project-links">
-        <a class="text-link" href="{{ '/projects/#flowtrack' | relative_url }}">See project</a>
-        <a class="text-link" href="{{ site.projects.flowtrack }}">View source</a>
-      </div>
     </article>
     <article class="mini-card">
       <p class="meta">Real-time computer vision</p>
       <h3>Tenslam Gym</h3>
-      <p>Android AI trainer with real-time pose feedback, used by 20+ users with 5,000+ exercise reps processed.</p>
+      <p>Published Android fitness app using real-time pose analysis for rep tracking and movement feedback under mobile constraints.</p>
       <div class="project-links">
         <a class="text-link" href="{{ '/projects/#tenslam-gym' | relative_url }}">See project</a>
         <a class="text-link" href="{{ site.projects.tenslam_gym }}">Visit live product</a>
       </div>
     </article>
     <article class="mini-card">
-      <p class="meta">Motion intelligence</p>
-      <h3>Tenslam Vision Motion Engine</h3>
-      <p>Ongoing work on converting video into structured human-movement information for products and systems.</p>
+      <p class="meta">Local-first product</p>
+      <h3>Flowtrack</h3>
+      <p>Open-source productivity system with a browser dashboard and AI-assisted analysis/chat, designed to keep personal activity data local by default.</p>
       <div class="project-links">
-        <a class="text-link" href="{{ '/projects/#tenslam-vision-motion-engine' | relative_url }}">See project</a>
-        <a class="text-link" href="{{ site.projects.tenslam_vision }}">Visit Tenslam Vision</a>
+        <a class="text-link" href="{{ '/projects/#flowtrack' | relative_url }}">See project</a>
+        <a class="text-link" href="{{ site.projects.flowtrack }}">View source</a>
       </div>
     </article>
   </div>
+
+  <p class="meta">Also: <a href="{{ '/projects/#personal-blog-ai-assistant' | relative_url }}">SaroAI</a> (live assistant on my writing site) and <a href="{{ '/projects/#tenslam-vision-motion-engine' | relative_url }}">Tenslam Vision</a> (company and ongoing motion-intelligence R&amp;D).</p>
 </section>
 
 <section class="panel" id="experience">
@@ -134,7 +112,7 @@ description: "Saroj builds applied AI products, reliable backend systems, LLM wo
       <p><strong>2020–2022 · Independent Web & Data Projects</strong><br>Self-employed / Independent · Spain</p>
       <p><strong>2018–2020 · Eventti.net</strong><br>Backend Development Contributor</p>
       <p><strong>2013–2016 · Sky Infosys</strong><br>Computer Technician</p>
-      <p class="meta">See the full role detail and tools on the resume page.</p>
+      <p class="meta">See the résumé for tools, scope, and selected work.</p>
     </div>
   </div>
 </section>

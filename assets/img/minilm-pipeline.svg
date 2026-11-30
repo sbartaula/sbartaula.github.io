@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-label="Tenslam MiniLM pipeline diagram">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8fbfa" />
+      <stop offset="1" stop-color="#edf2f0" />
+    </linearGradient>
+    <style>
+      .box { fill: #ffffff; stroke: #cad7d1; stroke-width: 2; rx: 18; }
+      .title { font: 700 20px/1.2 Manrope, system-ui, -apple-system, Segoe UI, sans-serif; fill: #14211d; }
+      .text { font: 500 15px/1.35 Manrope, system-ui, -apple-system, Segoe UI, sans-serif; fill: #4f645d; }
+      .arrow { stroke: #0f766e; stroke-width: 3; fill: none; marker-end: url(#arrowHead); }
+      .label { font: 700 14px/1 Manrope, system-ui, -apple-system, Segoe UI, sans-serif; fill: #0b4f4a; letter-spacing: 0.08em; }
+    </style>
+    <marker id="arrowHead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0f766e" />
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="720" fill="url(#bg)" />
+
+  <text x="80" y="92" class="label">Tenslam MiniLM — end-to-end workflow</text>
+
+  <rect x="80" y="130" width="360" height="130" class="box" />
+  <text x="110" y="170" class="title">1. Raw text sources</text>
+  <text x="110" y="198" class="text">TinyStories + mixed educational/web/literature corpora</text>
+  <text x="110" y="221" class="text">Revision pinning and basic filtering</text>
+
+  <rect x="760" y="130" width="360" height="130" class="box" />
+  <text x="790" y="170" class="title">2. Dataset preparation</text>
+  <text x="790" y="198" class="text">Train/val split at document level</text>
+  <text x="790" y="221" class="text">Dedup + overlap checks + manifest hashing</text>
+
+  <path d="M 440 195 C 520 195, 660 195, 760 195" class="arrow" />
+
+  <rect x="80" y="310" width="360" height="130" class="box" />
+  <text x="110" y="350" class="title">3. Tokenizer training</text>
+  <text x="110" y="378" class="text">Byte-level BPE trained from training text</text>
+  <text x="110" y="401" class="text">Vocabulary choices sized for small models</text>
+
+  <rect x="760" y="310" width="360" height="130" class="box" />
+  <text x="790" y="350" class="title">4. GPU training</text>
+  <text x="790" y="378" class="text">PyTorch training loop + logging</text>
+  <text x="790" y="401" class="text">Atomic checkpoints + export recovery</text>
+
+  <path d="M 440 375 C 520 375, 660 375, 760 375" class="arrow" />
+
+  <rect x="80" y="490" width="360" height="140" class="box" />
+  <text x="110" y="532" class="title">5. Evaluation</text>
+  <text x="110" y="560" class="text">Source-aware validation streams</text>
+  <text x="110" y="583" class="text">Bug fix: prevent partial slices from masquerading as totals</text>
+
+  <rect x="760" y="490" width="360" height="140" class="box" />
+  <text x="790" y="532" class="title">6. Local inference</text>
+  <text x="790" y="560" class="text">CPU generation and debugging tools</text>
+  <text x="790" y="583" class="text">Model packaging and reproducible runs</text>
+
+  <path d="M 440 560 C 520 560, 660 560, 760 560" class="arrow" />
+</svg>
+

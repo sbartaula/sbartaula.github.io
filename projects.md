@@ -22,58 +22,16 @@ description: "Selected LLM, computer vision, backend, and product engineering wo
 <nav class="panel project-index" aria-label="Jump to a project">
   <h2>Featured projects</h2>
   <ol>
-    <li><a href="#personal-blog-ai-assistant">SaroAI — Site-Grounded Blog Assistant</a></li>
     <li><a href="#tenslam-minilm">Tenslam MiniLM</a></li>
-    <li><a href="#flowtrack">Flowtrack</a></li>
-    <li><a href="#tenslam-gym">Tenslam Gym</a></li>
-    <li><a href="#tenslam-vision-motion-engine">Tenslam Vision Motion Engine</a></li>
     <li><a href="#ai-agent-chat">AI Agent Chat</a></li>
+    <li><a href="#tenslam-gym">Tenslam Gym</a></li>
+    <li><a href="#flowtrack">Flowtrack</a></li>
   </ol>
+  <p class="meta">Also: <a href="#personal-blog-ai-assistant">SaroAI</a> · <a href="#tenslam-vision-motion-engine">Tenslam Vision Motion Engine</a></p>
   <a class="text-link" href="#engineering-explorations">Additional engineering explorations</a>
 </nav>
 
 <section class="project-grid" aria-label="Featured project case studies">
-  <article class="panel project-card project-card-featured" id="personal-blog-ai-assistant">
-    <div class="project-card-header">
-      <div>
-        <p class="meta">Featured personal project · Live</p>
-        <h2>SaroAI — Site-Grounded Blog Assistant</h2>
-      </div>
-      <a class="button button-compact" href="{{ site.projects.blog_assistant }}">Try SaroAI</a>
-    </div>
-    <p class="project-lede">
-      An LLM-powered Q&amp;A layer for my personal blog that lets visitors ask across published articles and receive concise, context-grounded answers.
-    </p>
-
-    <h3>Problem</h3>
-    <p>A growing archive is difficult to explore one post at a time, especially when a visitor arrives with a specific question rather than a title or keyword.</p>
-
-    <h3>What I built</h3>
-    <p>
-      I implemented a site-grounded AI chat experience on sarojbartaula.com that answers questions across my published archive and background.
-      It turns a static reading experience into an interactive way to discover relevant ideas and source context.
-    </p>
-
-    <h3>Product decisions</h3>
-    <ul class="clean-list compact-list signal-list">
-      <li>Grounded the experience in my public writing and background instead of presenting it as a general-purpose chatbot</li>
-      <li>Used conversational questions to reduce the effort of searching across an archive</li>
-      <li>Deployed the feature on the live personal site so reviewers can evaluate the product experience directly</li>
-    </ul>
-
-    <h3>What this shows</h3>
-    <p>Hands-on LLM product integration, conversational interface design, and the ability to add a useful AI layer to an existing web product.</p>
-
-    <h3>Technical scope</h3>
-    <p>RAG, LLM integration, content retrieval and grounding, conversational UI, web product engineering</p>
-
-    <div class="project-proof">
-      <span>Public artifact</span>
-      <a href="{{ site.projects.blog_assistant }}">sarojbartaula.com</a>
-    </div>
-    <p class="project-nav"><a href="#projects-top">Back to top</a></p>
-  </article>
-
   <article class="panel project-card" id="tenslam-minilm">
     <div class="project-card-header">
       <div>
@@ -82,21 +40,31 @@ description: "Selected LLM, computer vision, backend, and product engineering wo
       </div>
       <a class="button button-compact" href="{{ site.projects.tenslam_minilm }}">View source on GitHub</a>
     </div>
-    <p class="project-lede">An end-to-end language-model engineering project covering model architecture, data preparation, GPU training, evaluation, checkpointing, export, and local inference.</p>
+    <p class="project-lede">Two decoder-only Transformer experiments trained from scratch, covering architecture, data preparation, GPU training, evaluation, checkpointing, export, and local inference.</p>
+
+    <h3>Role</h3>
+    <p>Solo implementation: pipeline, model code, training/eval, and the engineering write-up.</p>
 
     <h3>What I built</h3>
-    <p>I implemented two decoder-only Transformers from random initialization in PyTorch. The larger model has 60.1 million parameters and processed 791 million training tokens from a six-source corpus.</p>
+    <p>Two PyTorch decoder-only Transformers trained from random initialization: a 29.9M-parameter stage on TinyStories, and a 60.1M-parameter stage that processed ~791M training tokens from a six-source corpus.</p>
 
-    <h3>Engineering scope</h3>
+    <figure class="project-figure" id="minilm-pipeline">
+      <a class="project-diagram-link" href="{{ '/assets/img/minilm-pipeline.svg' | relative_url }}" aria-label="Open the Tenslam MiniLM pipeline diagram at full size">
+        <img src="{{ '/assets/img/minilm-pipeline.svg' | relative_url }}" width="1200" height="720" loading="lazy" decoding="async" alt="Pipeline from raw text sources to dataset preparation, tokenizer training, PyTorch training, evaluation, and local inference">
+      </a>
+      <figcaption>High-level pipeline. Detailed numbers and lessons are documented in the write-up.</figcaption>
+    </figure>
+
+    <h3>Engineering lessons</h3>
     <ul class="clean-list compact-list signal-list">
-      <li>Implemented RMSNorm, rotary position embeddings, causal attention, SwiGLU, and tied embeddings</li>
-      <li>Built a reproducible mixed-corpus pipeline with revision pinning, deduplication, overlap checks, and byte-level BPE tokenization</li>
+      <li>Built a reproducible mixed-corpus pipeline with revision pinning, deduplication, and overlap checks</li>
+      <li>Implemented RMSNorm, RoPE, causal attention, SwiGLU, and tied embeddings</li>
       <li>Added GPU training, atomic checkpoints, source-aware validation, export recovery, and CPU inference</li>
-      <li>Diagnosed a validation-sampling bug that made a partial TinyStories score appear to represent the full corpus</li>
+      <li>Diagnosed and corrected a validation-sampling bug that made a TinyStories slice look like an aggregate score</li>
     </ul>
 
-    <h3>Evidence boundary</h3>
-    <p>The source code is public. The Stage 2 weights remain private while data redistribution terms are reviewed, and the capped run stopped at 791 million rather than the planned one billion processed tokens.</p>
+    <h3>Status</h3>
+    <p>Training study complete. Source code is public; Stage 2 weights remain private while data redistribution terms are reviewed.</p>
 
     <h3>Tech stack</h3>
     <p>Python, PyTorch, CUDA, byte-level BPE, safetensors, memory-mapped datasets</p>
@@ -104,117 +72,6 @@ description: "Selected LLM, computer vision, backend, and product engineering wo
     <div class="project-proof">
       <span>Public artifacts</span>
       <p><a href="{{ site.projects.tenslam_minilm }}">Source code</a> · <a href="{{ '/writing/building-tenslam-minilm/' | relative_url }}">Engineering write-up</a></p>
-    </div>
-    <p class="project-nav"><a href="#projects-top">Back to top</a></p>
-  </article>
-
-  <article class="panel project-card" id="flowtrack">
-    <div class="project-card-header">
-      <div>
-        <p class="meta">Open source · Active build</p>
-        <h2>Flowtrack</h2>
-      </div>
-      <a class="button button-compact" href="{{ site.projects.flowtrack }}">View source on GitHub</a>
-    </div>
-    <p class="project-lede">A local-first activity tracker with a browser dashboard and AI-assisted analysis, designed around user control rather than mandatory cloud accounts.</p>
-
-    <h3>Problem</h3>
-    <p>Many productivity tools require users to send detailed activity data to a hosted service, even when a local workflow would be faster and more private.</p>
-
-    <h3>What I built</h3>
-    <ul class="clean-list compact-list signal-list">
-      <li>A background tracker for active windows, timestamps, context switches, and optional screenshots</li>
-      <li>A localhost browser dashboard for live logs, screenshot review, storage controls, AI analysis, and chat</li>
-      <li>Support for local Ollama models plus opt-in hosted providers and explicit backup workflows</li>
-    </ul>
-
-    <h3>Key engineering decisions</h3>
-    <ul class="clean-list compact-list signal-list">
-      <li>Binds the dashboard to <code>127.0.0.1</code> so it is not exposed to the network by default</li>
-      <li>Keeps activity data on the user's machine unless the user explicitly invokes an external provider or backup</li>
-      <li>Applies screenshot retention and storage limits so passive capture does not grow without control</li>
-    </ul>
-
-    <h3>What this shows</h3>
-    <p>End-to-end product delivery across background services, local data handling, AI integrations, and a usable browser interface.</p>
-
-    <h3>Tech stack</h3>
-    <p>Python, browser dashboard, JSONL, systemd, local and hosted LLM integrations</p>
-
-    <div class="project-proof">
-      <span>Source code</span>
-      <a href="{{ site.projects.flowtrack }}">github.com/sbartaula/Flowtrack</a>
-    </div>
-    <p class="project-nav"><a href="#projects-top">Back to top</a></p>
-  </article>
-
-  <article class="panel project-card" id="tenslam-gym">
-    <div class="project-card-header">
-      <div>
-        <p class="meta">Live on Android · Actively developed</p>
-        <h2>Tenslam Gym</h2>
-      </div>
-      <a class="button button-compact" href="{{ site.projects.tenslam_gym }}">Visit live product</a>
-    </div>
-    <p class="project-lede">An Android AI trainer that uses real-time pose analysis for rep tracking and movement feedback during gym and home workouts.</p>
-
-    <h3>Role and ownership</h3>
-    <p>I own the computer-vision logic, app behavior, product loop, and ongoing technical iteration.</p>
-
-    <h3>Problem</h3>
-    <p>Most fitness apps record what a user did after a session but cannot respond to movement quality while the user is training.</p>
-
-    <h3>What I built</h3>
-    <p>An Android product that detects body pose in real time, follows exercise state, counts repetitions, and delivers feedback within the workout flow.</p>
-
-    <h3>Engineering constraints</h3>
-    <ul class="clean-list compact-list signal-list">
-      <li>Maintaining stable feedback when joints are occluded or the camera angle changes</li>
-      <li>Separating valid repetitions from noisy or incomplete pose transitions</li>
-      <li>Keeping the camera-to-feedback loop useful under mobile-device constraints</li>
-    </ul>
-
-    <h3>Tech stack</h3>
-    <p>Android, Kotlin/Java, MediaPipe, Firebase, computer vision, pose estimation</p>
-
-    <p><strong>Current product signal:</strong> 20+ users and 5,000+ exercise reps processed (internal product telemetry).</p>
-
-    <div class="project-proof">
-      <span>Public product</span>
-      <a href="{{ site.projects.tenslam_gym }}">tenslam.com</a>
-    </div>
-    <p class="project-nav"><a href="#projects-top">Back to top</a></p>
-  </article>
-
-  <article class="panel project-card" id="tenslam-vision-motion-engine">
-    <div class="project-card-header">
-      <div>
-        <p class="meta">Public product site · Engine in active development</p>
-        <h2>Tenslam Vision Motion Engine</h2>
-      </div>
-      <a class="button button-compact" href="{{ site.projects.tenslam_vision }}">Visit Tenslam Vision</a>
-    </div>
-    <p class="project-lede">A video-to-skeleton motion-intelligence pipeline for turning human movement into structured information for sports, fitness, and physical-AI workflows.</p>
-
-    <h3>Problem</h3>
-    <p>Raw video is rich in visual information but difficult for downstream products to query, compare, and use as structured motion data.</p>
-
-    <h3>What I built</h3>
-    <p>A pipeline that extracts human movement signals from video and transforms them into structured skeletal and motion features.</p>
-
-    <h3>Engineering focus</h3>
-    <ul class="clean-list compact-list signal-list">
-      <li>Improving landmark stability under camera, lighting, and movement variation</li>
-      <li>Normalizing motion representations so repeated clips can be compared consistently</li>
-      <li>Designing outputs that can support analytics, feedback products, and later physical-AI use cases</li>
-    </ul>
-
-    <h3>Tech stack</h3>
-    <p>Python, OpenCV, pose estimation, skeletal representations, motion analysis</p>
-
-    <div class="project-proof">
-      <span>Public product site</span>
-      <a href="{{ site.projects.tenslam_vision }}">tenslamvision.com</a>
     </div>
     <p class="project-nav"><a href="#projects-top">Back to top</a></p>
   </article>
@@ -229,7 +86,7 @@ description: "Selected LLM, computer vision, backend, and product engineering wo
     </div>
     <p class="project-lede">A Slack-first engineering assistant for task intake, GitHub pull-request workflows, CI monitoring, failure summaries, and guarded automation.</p>
 
-    <h3>Role and ownership</h3>
+    <h3>Role</h3>
     <p>I owned the architecture and implementation end to end, from API design and workflow orchestration to deployment and security hardening.</p>
 
     <h3>What I built</h3>
@@ -245,20 +102,178 @@ description: "Selected LLM, computer vision, backend, and product engineering wo
       <figcaption>Sanitized system architecture. Deterministic controls surround the model call; private deployment details are omitted.</figcaption>
     </figure>
 
-    <h3>Security and reliability controls</h3>
+    <h3>Reliability and security controls</h3>
     <ul class="clean-list compact-list signal-list">
       <li>HMAC-SHA256 verification on Slack and GitHub webhook endpoints</li>
       <li>Timestamp validation and event deduplication to limit replay and retry behavior</li>
       <li>Separate deterministic command routing from freeform LLM conversations</li>
-      <li>Staged execution modes and per-task spend limits for controlled automation</li>
+      <li>Staged execution modes and per-task spend caps for controlled automation</li>
     </ul>
 
+    <h3>Status</h3>
+    <p>Private system in active use. The architecture diagram is the public artifact; deeper implementation details are available in conversation.</p>
+
     <h3>Tech stack</h3>
-    <p>Python 3.12, FastAPI, SQLite, GitHub REST API, Slack APIs, OpenRouter, GPT-4o, Render</p>
+    <p>Python 3.12, FastAPI, SQLite, GitHub REST API, Slack APIs, LLM provider abstraction, deployment automation</p>
 
     <div class="project-proof project-proof-private">
       <span>Evidence boundary</span>
-      <p>The deployment is private. The sanitized architecture is the public artifact; a deeper implementation walkthrough is available during an interview.</p>
+      <p>The deployment is private. The sanitized architecture is the public artifact; proprietary source and credentials are not published.</p>
+    </div>
+    <p class="project-nav"><a href="#projects-top">Back to top</a></p>
+  </article>
+
+  <article class="panel project-card" id="tenslam-gym">
+    <div class="project-card-header">
+      <div>
+        <p class="meta">Published Android app · Actively developed</p>
+        <h2>Tenslam Gym</h2>
+      </div>
+      <a class="button button-compact" href="{{ site.projects.tenslam_gym }}">Visit product</a>
+    </div>
+    <p class="project-lede">An Android fitness application using real-time pose analysis for rep tracking and movement feedback during gym and home workouts.</p>
+
+    <h3>Role</h3>
+    <p>I own the computer-vision logic, exercise-state tracking, and the product iteration loop.</p>
+
+    <h3>What I built</h3>
+    <p>A camera-to-feedback system: pose landmarks → filtered signals → exercise state machine → rep counting and posture cues → in-session UI feedback.</p>
+
+    <figure class="project-figure" id="tenslam-gym-loop">
+      <a class="project-diagram-link" href="{{ '/assets/img/tenslam-gym-loop.svg' | relative_url }}" aria-label="Open the Tenslam Gym feedback loop diagram at full size">
+        <img src="{{ '/assets/img/tenslam-gym-loop.svg' | relative_url }}" width="1200" height="720" loading="lazy" decoding="async" alt="Diagram showing camera frames flowing into on-device pose estimation, temporal filtering, an exercise state machine, feedback UI, and optional logging">
+      </a>
+      <figcaption>Real-time fitness AI is a systems reliability problem: timing, filtering, state transitions, and UX all matter.</figcaption>
+    </figure>
+
+    <h3>Engineering constraints</h3>
+    <ul class="clean-list compact-list signal-list">
+      <li>Stable feedback when joints are occluded or the camera angle changes</li>
+      <li>Separating valid repetitions from noisy or incomplete pose transitions</li>
+      <li>Keeping the camera-to-feedback loop responsive under mobile device constraints</li>
+    </ul>
+
+    <h3>Status</h3>
+    <p>Published and iterating. Reliability measurement and failure-mode mitigation is ongoing; I avoid publishing user metrics without verified public evidence.</p>
+
+    <h3>Tech stack</h3>
+    <p>Android, Kotlin/Java, MediaPipe, Firebase, computer vision, pose estimation</p>
+
+    <div class="project-proof">
+      <span>Public product</span>
+      <a href="{{ site.projects.tenslam_gym }}">tenslam.com</a>
+    </div>
+    <p class="project-nav"><a href="#projects-top">Back to top</a></p>
+  </article>
+
+  <article class="panel project-card" id="flowtrack">
+    <div class="project-card-header">
+      <div>
+        <p class="meta">Open source · Active build</p>
+        <h2>Flowtrack</h2>
+      </div>
+      <a class="button button-compact" href="{{ site.projects.flowtrack }}">View source on GitHub</a>
+    </div>
+    <p class="project-lede">A local-first productivity system with a browser dashboard and AI-assisted analysis, designed around user control rather than mandatory cloud accounts.</p>
+
+    <h3>Role</h3>
+    <p>Solo build across tracking, local storage, dashboard UX, and AI integrations.</p>
+
+    <h3>What I built</h3>
+    <ul class="clean-list compact-list signal-list">
+      <li>A background tracker for active windows, timestamps, context switches, and optional screenshots</li>
+      <li>A localhost browser dashboard for live logs, review, storage controls, AI analysis, and chat</li>
+      <li>Support for local models plus opt-in hosted providers and explicit backup workflows</li>
+    </ul>
+
+    <figure class="project-figure" id="flowtrack-architecture">
+      <a class="project-diagram-link" href="{{ '/assets/img/flowtrack-architecture.svg' | relative_url }}" aria-label="Open the Flowtrack architecture diagram at full size">
+        <img src="{{ '/assets/img/flowtrack-architecture.svg' | relative_url }}" width="1200" height="720" loading="lazy" decoding="async" alt="Architecture diagram showing a local tracker writing to local storage, a localhost dashboard, and optional AI providers invoked explicitly">
+      </a>
+      <figcaption>Privacy-by-default architecture. Data stays local unless the user explicitly triggers an external provider or backup.</figcaption>
+    </figure>
+
+    <h3>Key engineering decisions</h3>
+    <ul class="clean-list compact-list signal-list">
+      <li>Binds the dashboard to <code>127.0.0.1</code> so it is not exposed to the network by default</li>
+      <li>Keeps activity data on the user's machine unless an external provider or backup is explicitly invoked</li>
+      <li>Applies screenshot retention and storage limits so passive capture stays controllable</li>
+    </ul>
+
+    <h3>Status</h3>
+    <p>Active open-source build with ongoing UX and reliability improvements.</p>
+
+    <h3>Tech stack</h3>
+    <p>Python, browser dashboard, JSONL, systemd, local and hosted LLM integrations</p>
+
+    <div class="project-proof">
+      <span>Source code</span>
+      <a href="{{ site.projects.flowtrack }}">github.com/sbartaula/Flowtrack</a>
+    </div>
+    <p class="project-nav"><a href="#projects-top">Back to top</a></p>
+  </article>
+
+  <article class="panel project-card project-card-featured" id="personal-blog-ai-assistant">
+    <div class="project-card-header">
+      <div>
+        <p class="meta">Personal project · Live</p>
+        <h2>SaroAI — Site-Grounded Blog Assistant</h2>
+      </div>
+      <a class="button button-compact" href="{{ site.projects.blog_assistant }}">Try SaroAI</a>
+    </div>
+    <p class="project-lede">An LLM-powered Q&amp;A layer for my personal blog that lets visitors ask across published articles and receive concise, context-grounded answers.</p>
+
+    <h3>Problem</h3>
+    <p>A growing writing archive is difficult to explore one post at a time, especially when a visitor arrives with a specific question rather than a title or keyword.</p>
+
+    <h3>What I built</h3>
+    <p>A site-grounded assistant embedded on sarojbartaula.com that answers questions across the published archive instead of behaving like a generic chatbot.</p>
+
+    <h3>Status</h3>
+    <p>Live and publicly testable.</p>
+
+    <h3>Tech stack</h3>
+    <p>LLM integration, retrieval and grounding, conversational UI, web product engineering</p>
+
+    <div class="project-proof">
+      <span>Public artifact</span>
+      <a href="{{ site.projects.blog_assistant }}">sarojbartaula.com</a>
+    </div>
+    <p class="project-nav"><a href="#projects-top">Back to top</a></p>
+  </article>
+
+  <article class="panel project-card" id="tenslam-vision-motion-engine">
+    <div class="project-card-header">
+      <div>
+        <p class="meta">Company and research · Engine in active development</p>
+        <h2>Tenslam Vision Motion Engine</h2>
+      </div>
+      <a class="button button-compact" href="{{ site.projects.tenslam_vision }}">Visit Tenslam Vision</a>
+    </div>
+    <p class="project-lede">Ongoing work on turning video into structured human-movement information for sports, fitness, and physical-AI workflows.</p>
+
+    <h3>Role</h3>
+    <p>Founder and hands-on engineer responsible for the technical direction and implementation.</p>
+
+    <h3>What I build</h3>
+    <p>Workflows that extract human movement signals from video and transform them into structured skeletal and motion features that downstream systems can query and compare.</p>
+
+    <h3>Engineering focus</h3>
+    <ul class="clean-list compact-list signal-list">
+      <li>Improving landmark stability under camera, lighting, and movement variation</li>
+      <li>Normalizing motion representations so repeated clips can be compared consistently</li>
+      <li>Designing outputs that support analytics, feedback products, and later physical-AI use cases</li>
+    </ul>
+
+    <h3>Status</h3>
+    <p>Active R&amp;D and product experimentation; I publish what is externally auditable and keep private work clearly labeled.</p>
+
+    <h3>Tech stack</h3>
+    <p>Python, OpenCV, pose estimation, skeletal representations, motion analysis</p>
+
+    <div class="project-proof">
+      <span>Public product site</span>
+      <a href="{{ site.projects.tenslam_vision }}">tenslamvision.com</a>
     </div>
     <p class="project-nav"><a href="#projects-top">Back to top</a></p>
   </article>
@@ -274,7 +289,7 @@ description: "Selected LLM, computer vision, backend, and product engineering wo
   <div class="exploration-grid">
     <article id="model-training-and-adaptation">
       <h3>Model Training &amp; Adaptation</h3>
-      <p>Built and trained a 423K-parameter TinyGPT from scratch on custom text for 3,000 CPU steps, covering tokenization, context windows, Transformer blocks, training, evaluation, and generation. Also tested Hugging Face Qwen and PEFT/LoRA adaptation workflows.</p>
+      <p>Earlier small-model experiments (before Tenslam MiniLM), including a 423K-parameter TinyGPT trained from scratch on custom text for 3,000 CPU steps, plus Hugging Face Qwen tests and PEFT/LoRA adaptation workflows.</p>
       <p class="meta">Python · PyTorch · Hugging Face · PEFT/LoRA · Qwen · Linux</p>
       <a class="text-link" href="{{ '/writing/running-small-llms-locally/' | relative_url }}">Read the field notes</a>
     </article>
@@ -294,3 +309,4 @@ description: "Selected LLM, computer vision, backend, and product engineering wo
 
   <p class="project-nav"><a href="#projects-top">Back to top</a></p>
 </section>
+

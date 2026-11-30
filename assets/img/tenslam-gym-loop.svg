@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-label="Tenslam Gym feedback loop diagram">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8fbfa" />
+      <stop offset="1" stop-color="#edf2f0" />
+    </linearGradient>
+    <style>
+      .box { fill: #ffffff; stroke: #cad7d1; stroke-width: 2; rx: 18; }
+      .title { font: 700 20px/1.2 Manrope, system-ui, -apple-system, Segoe UI, sans-serif; fill: #14211d; }
+      .text { font: 500 15px/1.35 Manrope, system-ui, -apple-system, Segoe UI, sans-serif; fill: #4f645d; }
+      .arrow { stroke: #0f766e; stroke-width: 3; fill: none; marker-end: url(#arrowHead); }
+      .label { font: 700 14px/1 Manrope, system-ui, -apple-system, Segoe UI, sans-serif; fill: #0b4f4a; letter-spacing: 0.08em; }
+      .note { font: 600 14px/1.35 Manrope, system-ui, -apple-system, Segoe UI, sans-serif; fill: #4f645d; }
+    </style>
+    <marker id="arrowHead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0f766e" />
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="720" fill="url(#bg)" />
+
+  <text x="80" y="92" class="label">Tenslam Gym — real-time camera-to-feedback loop</text>
+
+  <rect x="80" y="150" width="260" height="140" class="box" />
+  <text x="110" y="190" class="title">Camera frames</text>
+  <text x="110" y="218" class="text">On-device video stream</text>
+  <text x="110" y="241" class="text">Mobile constraints</text>
+
+  <rect x="470" y="150" width="260" height="140" class="box" />
+  <text x="500" y="190" class="title">Pose estimation</text>
+  <text x="500" y="218" class="text">Landmarks per frame</text>
+  <text x="500" y="241" class="text">Confidence gating</text>
+
+  <rect x="860" y="150" width="260" height="140" class="box" />
+  <text x="890" y="190" class="title">Signal filtering</text>
+  <text x="890" y="218" class="text">Smoothing + temporal</text>
+  <text x="890" y="241" class="text">Jitter reduction</text>
+
+  <path d="M 340 220 C 380 220, 420 220, 470 220" class="arrow" />
+  <path d="M 730 220 C 770 220, 810 220, 860 220" class="arrow" />
+
+  <rect x="150" y="400" width="320" height="150" class="box" />
+  <text x="180" y="442" class="title">Exercise state machine</text>
+  <text x="180" y="470" class="text">Phase tracking</text>
+  <text x="180" y="493" class="text">Rep counting</text>
+  <text x="180" y="516" class="text">Posture rules</text>
+
+  <rect x="570" y="400" width="320" height="150" class="box" />
+  <text x="600" y="442" class="title">Feedback UI</text>
+  <text x="600" y="470" class="text">Counters + cues</text>
+  <text x="600" y="493" class="text">In-session corrections</text>
+  <text x="600" y="516" class="text">Recovery behavior</text>
+
+  <rect x="930" y="420" width="190" height="110" class="box" />
+  <text x="955" y="462" class="title" font-size="18">Optional logging</text>
+  <text x="955" y="490" class="text">Session state</text>
+
+  <path d="M 990 290 C 990 330, 990 360, 860 400" class="arrow" />
+  <path d="M 860 475 C 820 475, 780 475, 570 475" class="arrow" />
+  <path d="M 470 475 C 510 475, 550 475, 570 475" class="arrow" />
+  <path d="M 890 475 C 905 475, 918 475, 930 475" class="arrow" />
+
+  <text x="80" y="650" class="note">Key idea: correctness is not just the model — timing, filtering, state transitions, and UX determine trust.</text>
+</svg>
+

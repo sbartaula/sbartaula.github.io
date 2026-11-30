@@ -1,6 +1,6 @@
 <svg width="720" height="1120" viewBox="0 0 720 1120" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title description">
   <title id="title">AI Agent Chat mobile workflow architecture</title>
-  <desc id="description">A mobile-friendly vertical view of Slack ingress, security controls, deterministic routing, GitHub and GPT-4o integrations, and operational guardrails.</desc>
+  <desc id="description">A mobile-friendly vertical view of Slack ingress, security controls, deterministic routing, GitHub and LLM integrations, and operational guardrails.</desc>
 
   <defs>
     <linearGradient id="background" x1="0" y1="0" x2="720" y2="1120" gradientUnits="userSpaceOnUse">
@@ -78,7 +78,7 @@
 
     <rect x="376" y="843" width="284" height="104" rx="18" fill="#303A61"/>
     <text x="404" y="884" class="small" fill="#C9D4FF">OPENROUTER</text>
-    <text x="404" y="921" class="body" fill="white">GPT-4o · bounded calls</text>
+    <text x="404" y="921" class="body" fill="white">LLM · bounded calls</text>
   </g>
 
   <g filter="url(#shadow)">

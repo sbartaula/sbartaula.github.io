@@ -1,21 +1,21 @@
 ---
 layout: default
-title: Resume
+title: Résumé
 permalink: /resume/
 description: "Saroj Bartaula's resume: applied AI, Python backend systems, LLM and agent applications, model training, and computer vision."
 body_class: resume-page
 ---
 
 <section class="page-header">
-  <h1>Resume</h1>
-  <p>A concise, application-ready record of my experience, skills, and selected work.</p>
+  <h1>Résumé</h1>
+  <p>A concise record of my experience, skills, and selected work.</p>
 </section>
 
 <article class="panel resume-document" aria-labelledby="resume-name">
   <header class="resume-header">
     <p class="eyebrow resume-kicker">Applied AI · Backend Systems · Product Engineering</p>
     <h2 id="resume-name">Saroj Bartaula</h2>
-    <p class="resume-title">Applied AI and Product Engineer</p>
+    <p class="resume-title">Applied AI &amp; Product Engineer</p>
 
     <address class="resume-contact" aria-label="Contact details">
       <span>Spain</span>
@@ -59,7 +59,7 @@ body_class: resume-page
         <p class="resume-period">Sep 2025–Present · Spain</p>
       </header>
       <ul class="clean-list">
-        <li>Shipped <a href="{{ site.projects.tenslam_gym }}">Tenslam Gym</a> for Android, combining real-time pose estimation, movement logic, and user-facing feedback; used by 20+ users with 5,000+ exercise reps processed.</li>
+        <li>Shipped <a href="{{ site.projects.tenslam_gym }}">Tenslam Gym</a> for Android, combining real-time pose estimation, movement logic, and user-facing feedback in a latency-sensitive mobile product.</li>
         <li>Build and test motion-intelligence workflows, AI/backend infrastructure, and product experiments, owning architecture, deployment, and iteration under latency, privacy, and reliability constraints.</li>
       </ul>
     </article>
@@ -85,6 +85,10 @@ body_class: resume-page
     <h3 id="projects-heading">Selected AI Engineering Work</h3>
     <div class="resume-project-list">
       <article class="resume-project">
+        <h4><a href="{{ site.projects.tenslam_minilm }}">Tenslam MiniLM</a></h4>
+        <p>Trained two decoder-only Transformers from scratch (29.9M and 60.1M parameters) with a reproducible data pipeline, tokenizer, PyTorch training loop, evaluation, checkpointing, and a documented validation bug fix.</p>
+      </article>
+      <article class="resume-project">
         <h4>AI Agent Chat</h4>
         <p>Built a FastAPI system integrating Slack, GitHub, and LLMs for PR intake, CI monitoring, merge gating, and failure summaries, with webhook verification, replay protection, deduplication, and spend caps.</p>
       </article>
@@ -93,7 +97,7 @@ body_class: resume-page
         <p>Implemented an AI Q&amp;A experience over my published archive so readers can ask across articles and receive concise, context-grounded answers.</p>
       </article>
       <article class="resume-project">
-        <h4>Model Training &amp; Adaptation</h4>
+        <h4>Model Training &amp; Adaptation (early experiments)</h4>
         <p>Built and trained a 423K-parameter TinyGPT from scratch on custom text for 3,000 CPU steps; also tested Hugging Face Qwen and PEFT/LoRA adaptation workflows.</p>
       </article>
       <article class="resume-project">

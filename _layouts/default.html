@@ -18,7 +18,8 @@
     <title>{% if page.url == '/' %}{{ site.title | escape }}{% elsif page.title %}{{ page.title | escape }} · {{ site.title | escape }}{% else %}{{ site.title | escape }}{% endif %}</title>
     <meta name="description" content="{{ page_description }}">
     <meta name="author" content="{{ site.author | escape }}">
-    <meta name="theme-color" content="#edf2f0">
+    <meta name="theme-color" content="#edf2f0" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0b1513" media="(prefers-color-scheme: dark)">
     {% if page.robots %}<meta name="robots" content="{{ page.robots }}">{% endif %}
     <link rel="canonical" href="{{ page_url }}">
 
@@ -72,7 +73,7 @@
           {{ site.social.linkedin | jsonify }},
           {{ site.social.website | jsonify }}
         ],
-        "jobTitle": "Applied AI and Product Engineer",
+        "jobTitle": "Applied AI & Product Engineer",
         "knowsAbout": [
           "Applied AI",
           "AI Systems",

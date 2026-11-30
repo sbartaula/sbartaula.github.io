@@ -1,4 +1,4 @@
-title: "Saroj Bartaula | Applied AI and Product Engineer"
+title: "Saroj Bartaula | Applied AI & Product Engineer"
 description: "Applied AI, backend, and product engineering across LLM applications, AI systems, computer vision, and real-time software."
 url: "https://sbartaula.github.io"
 baseurl: ""
@@ -6,7 +6,7 @@ lang: en
 og_locale: en_US
 author: "Saroj Bartaula"
 default_og_image: "/assets/img/og-applied-ai.png"
-default_og_image_alt: "Saroj Bartaula — Applied AI and Product Engineer building reliable AI-enabled products"
+default_og_image_alt: "Saroj Bartaula — Applied AI & Product Engineer building reliable AI-enabled products"
 default_og_image_type: "image/png"
 default_og_image_width: 1200
 default_og_image_height: 630
