@@ -1046,8 +1046,8 @@ tbody tr:nth-child(even) {
   :root {
     --bg: #0b1513;
     --text: #e7f2ef;
-    --muted: #a6bbb4;
-    --line: rgba(231, 242, 239, 0.14);
+    --muted: #c2d4ce;
+    --line: rgba(231, 242, 239, 0.18);
     --soft: #0f1d1a;
     --accent: #2dd4bf;
     --accent-strong: #0fb7a2;
@@ -1064,7 +1064,7 @@ tbody tr:nth-child(even) {
   }
 
   .panel {
-    background: linear-gradient(180deg, rgba(15, 29, 26, 0.94), rgba(9, 17, 15, 0.98));
+    background: linear-gradient(180deg, rgba(18, 38, 34, 0.98), rgba(7, 13, 12, 0.99));
   }
 
   .site-header,
@@ -1077,7 +1077,13 @@ tbody tr:nth-child(even) {
   }
 
   .hero-note p:not(.meta) {
-    color: rgba(231, 242, 239, 0.86);
+    color: rgba(231, 242, 239, 0.92);
+  }
+
+  .signal-chips li {
+    background: rgba(15, 29, 26, 0.78);
+    border-color: rgba(45, 212, 191, 0.32);
+    color: rgba(231, 242, 239, 0.92);
   }
 
   .quick-links a:not(.button) {
